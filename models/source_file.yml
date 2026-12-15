@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw_src
+    database: DBT_DB_ANALYTICS
+    schema: RAW_DB_SCHEMA
+    tables:
+      - name: RAW_CUSTOMERS
+      - name: RAW_ORDER_ITEMS
