@@ -5,6 +5,11 @@
 3. materialized='table', secure = true -- Creats SECURE VIEW (i.e., DDL command not visbible)
 4. -- SELECT * FROM {{ ref('mdl_customers') }} - ISSUE - Cyclic Reference
 
+5. 
+-- select 1 where <condition> is the shortest way to say "return a row only when the condition is true. 
+-- Counts match (1000 = 1000) -> where condition is false. 
+-- Counts differ (2014 vs 1000)	-> where condition is true.
 
+6. 
 
 #}

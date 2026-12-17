@@ -1,10 +1,10 @@
 SELECT
-ID as order_id,
-order_id as order_items_id,
+ID as order_item_id,
+order_id, -- not "id as order_id"
 product_id,
 quantity,
 unit_price,
-quantity * unit_price as price
+quantity * unit_price as line_total
 FROM {{ source('raw_src', 'order_items') }}
 -- ORDER BY ID DESC
 
