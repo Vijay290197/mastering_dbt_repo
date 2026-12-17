@@ -1,8 +1,10 @@
 version: 2
 sources:
   - name: raw_src
-    database: DBT_DB_ANALYTICS
-    schema: RAW_DB_SCHEMA
+    database: DBT_DB_ANALYTICS # snowflake Database name
+    schema: RAW_DB_SCHEMA      # snowflake Schema name
     tables:
-      - name: RAW_CUSTOMERS
-      - name: RAW_ORDER_ITEMS
+      - name: customers 
+        identifier: RAW_CUSTOMERS # snowflake table name - Physical DB Name
+      - name: order_items
+        identifier : RAW_ORDER_ITEMS # snowflake table name - Physical DB Name

@@ -1,1 +1,0 @@
-SELECT * FROM {{ source('raw_src', 'RAW_CUSTOMERS') }}
