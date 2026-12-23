@@ -1,0 +1,1 @@
+SELECT * FROM {{ source('bronze_raw_source', 'raw_products') }}
