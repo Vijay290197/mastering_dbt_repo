@@ -43,6 +43,6 @@ models:
     bronze:                    # bronze = Medallion Architecture = Staging = dbt naming convention
       +materialized: view
     silver:                    # silver = Medallion Architecture = intermediate = dbt naming convention
-      +materialized: table
+      +materialized: table     # or 'ephemeral' if you prefer no extra tables in Snowflake
     gold:
       +materialized: table    # gold = Medallion Architecture = marts = dbt naming convention
