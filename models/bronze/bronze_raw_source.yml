@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: bronze_raw_source           # ← Logical name (anything you want, e.g. raw, ecommerce_raw, bronze)
+    database: DBT_PROJECT_DB          # ← MUST match your exact Snowflake database name
+    schema: RAW_DBT_SCH               # ← MUST match your exact Snowflake schema name
+    tables:
+      - name: raw_customers
+        description: "Customer master records with region and timestamps."
+      - name: raw_products
+        description: "Product catalog with category and list price."
+      - name: raw_orders
+        description: "Order header records with status and totals."
+      - name: raw_order_items
+        description: "Line-item details linking orders and products."
+      - name: raw_payments
+        description: "Payment transactions associated with orders."

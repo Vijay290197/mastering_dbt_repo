@@ -1,9 +1,7 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'mastering_dbt_repo'
-version: '1.0.0'
-config-version: 2
+name: 'dbt_ecommere_project'
 
 # This setting configures which "profile" dbt uses for this project.
 profile: 'default'
@@ -35,11 +33,12 @@ clean-targets:         # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 
 models:
-  mastering_dbt_repo:
-    # Applies to all files under models/example/
-    staging:
-      +materialized: table
-#    intermediate:
-#     +materialized: table
-#   mart:
-#     +materialized: table
+  dbt_ecommere_project:        # must match `name:` at the top of dbt_project.yml
+    +materialized: table       # default for all models
+
+    bronze:                    # bronze = Medallion Architecture = Staging = dbt naming convention
+      +materialized: view
+    silver:                    # silver = Medallion Architecture = intermediate = dbt naming convention
+      +materialized: table     # or 'ephemeral' if you prefer no extra tables in Snowflake
+    gold:
+      +materialized: table    # gold = Medallion Architecture = marts = dbt naming convention
